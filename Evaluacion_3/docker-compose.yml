@@ -1,0 +1,151 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: doggys-mongodb
+    volumes:
+      - mongo_data_eval3:/data/db
+    networks:
+      - private_net
+
+  clients:
+    build: .
+    container_name: doggys-clients
+    command: uvicorn services.clients.main:app --host 0.0.0.0 --port 9101
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/
+      - CLIENTS_INTERNAL_KEY=${CLIENTS_INTERNAL_KEY}
+    depends_on:
+      - mongodb
+    networks:
+      - private_net
+
+  inventory:
+    build: .
+    container_name: doggys-inventory
+    command: uvicorn services.inventory.main:app --host 0.0.0.0 --port 9102
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/
+      - INVENTORY_INTERNAL_KEY=${INVENTORY_INTERNAL_KEY}
+    depends_on:
+      - mongodb
+    networks:
+      - private_net
+
+  orders:
+    build: .
+    container_name: doggys-orders
+    command: uvicorn services.orders.main:app --host 0.0.0.0 --port 9103
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/
+      - INVENTORY_URL=http://inventory:9102
+      - ORDERS_INTERNAL_KEY=${ORDERS_INTERNAL_KEY}
+      - INVENTORY_INTERNAL_KEY=${INVENTORY_INTERNAL_KEY}
+    depends_on:
+      - mongodb
+      - inventory
+    networks:
+      - private_net
+
+  payments:
+    build: .
+    container_name: doggys-payments
+    command: uvicorn services.payments.main:app --host 0.0.0.0 --port 9104
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/
+      - ORDERS_URL=http://orders:9103
+      - PAYMENTS_INTERNAL_KEY=${PAYMENTS_INTERNAL_KEY}
+      - ORDERS_INTERNAL_KEY=${ORDERS_INTERNAL_KEY}
+    depends_on:
+      - mongodb
+      - orders
+    networks:
+      - private_net
+
+  graphql_gateway:
+    build: .
+    container_name: doggys-graphql-gateway
+    command: uvicorn graphql_gateway.main:app --host 0.0.0.0 --port 9105
+    environment:
+      - ORDERS_URL=http://orders:9103
+      - INVENTORY_URL=http://inventory:9102
+      - CLIENTS_URL=http://clients:9101
+      - GRAPHQL_INTERNAL_KEY=${GRAPHQL_INTERNAL_KEY}
+      - ORDERS_INTERNAL_KEY=${ORDERS_INTERNAL_KEY}
+      - INVENTORY_INTERNAL_KEY=${INVENTORY_INTERNAL_KEY}
+      - CLIENTS_INTERNAL_KEY=${CLIENTS_INTERNAL_KEY}
+    depends_on:
+      - orders
+      - inventory
+      - clients
+    networks:
+      - private_net
+
+  auth_service:
+    build: .
+    container_name: doggys-auth-service
+    command: uvicorn auth_service.main:app --host 0.0.0.0 --port 8100
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/
+      - CLIENTS_SERVICE_URL=http://clients:9101
+      - CLIENTS_INTERNAL_KEY=${CLIENTS_INTERNAL_KEY}
+      - AUTH_INTERNAL_KEY=${AUTH_INTERNAL_KEY}
+      - SESSION_TTL_SECONDS=${SESSION_TTL_SECONDS:-1800}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
+    depends_on:
+      - mongodb
+      - clients
+    networks:
+      - private_net
+
+  api_gateway:
+    build: .
+    container_name: doggys-api-gateway
+    command: uvicorn api_gateway.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTH_SERVICE_URL=http://auth_service:8100
+      - CLIENTS_SERVICE_URL=http://clients:9101
+      - INVENTORY_SERVICE_URL=http://inventory:9102
+      - ORDERS_SERVICE_URL=http://orders:9103
+      - PAYMENTS_SERVICE_URL=http://payments:9104
+      - GRAPHQL_SERVICE_URL=http://graphql_gateway:9105
+      - AUTH_INTERNAL_KEY=${AUTH_INTERNAL_KEY}
+      - CLIENTS_INTERNAL_KEY=${CLIENTS_INTERNAL_KEY}
+      - INVENTORY_INTERNAL_KEY=${INVENTORY_INTERNAL_KEY}
+      - ORDERS_INTERNAL_KEY=${ORDERS_INTERNAL_KEY}
+      - PAYMENTS_INTERNAL_KEY=${PAYMENTS_INTERNAL_KEY}
+      - GRAPHQL_INTERNAL_KEY=${GRAPHQL_INTERNAL_KEY}
+    depends_on:
+      - auth_service
+      - clients
+      - inventory
+      - orders
+      - payments
+      - graphql_gateway
+    networks:
+      - public_net
+      - private_net
+
+  frontend:
+    image: nginx:alpine
+    container_name: doggys-frontend
+    ports:
+      - "5500:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api_gateway
+    networks:
+      - public_net
+
+networks:
+  public_net:
+    driver: bridge
+  private_net:
+    driver: bridge
+    internal: true
+
+volumes:
+  mongo_data_eval3:

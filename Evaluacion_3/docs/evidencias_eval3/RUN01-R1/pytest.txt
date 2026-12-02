@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\mvnus\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\mvnus\OneDrive\Documentos\Unab2026\Desarrollo Web\dw_1\Evaluacion_3
+plugins: anyio-4.15.1
+collecting ... collected 15 items
+
+tests/test_eval3_integration.py::test_01_private_backend_ports_are_closed PASSED
+tests/test_eval3_integration.py::test_02_public_catalog_and_unauthenticated_rejection PASSED
+tests/test_eval3_integration.py::test_03_inventory_verbs_by_role PASSED
+tests/test_eval3_integration.py::test_04_orders_ownership_verbs_and_idempotency PASSED
+tests/test_eval3_integration.py::test_05_payments_flow_ownership_and_duplicate_prevention PASSED
+tests/test_eval3_integration.py::test_06_clients_profile_isolation_and_verbs PASSED
+tests/test_eval3_integration.py::test_07_graphql_aggregation_permissions_and_depth_limit PASSED
+tests/test_eval3_extended.py::test_p10_atomic_stock_two_customers P10 pedido=6b0faf10405d958583020ee5 stock_final=0
+PASSED
+tests/test_eval3_extended.py::test_p11_idempotent_retry_and_changed_payload P11 pedido=6b0faf11405d958583020ee7 corr=corr-bf3b60c69864 stock_final=3
+PASSED
+tests/test_eval3_extended.py::test_p12_inventory_reserve_release_idempotent P12: reserva y compensacion idempotentes
+
+PASSED
+tests/test_eval3_extended.py::test_p13_vault_scope_and_private_secret P13: lectura propia 200, lectura ajena 403, backend sin clave 403
+
+PASSED
+tests/test_eval3_extended.py::test_p14_dependency_failure_and_recovery P14 fallo corr=corr-887e6ae8f703 HTTP=502 sin pedido nuevo
+P14 recuperacion pedido=6b0faf1e405d958583020eea corr=corr-d1ea05fdb27c
+PASSED
+tests/test_eval3_extended.py::test_p15_logout_revokes_session PASSED
+tests/test_eval3_extended.py::test_p16_concurrent_same_idempotency_key P16 pedido=6b0faf1f405d958583020eeb stock_final=8
+PASSED
+tests/test_eval3_extended.py::test_p17_payment_recovery_when_orders_unavailable P17 fallo corr=corr-ff2cfea243d9 pago=6b0faf208a06c2da4143e912 pendiente
+P17 recuperacion corr=corr-3314a4b83120 pedido=6b0faf20405d958583020eed pago=6b0faf208a06c2da4143e912
+PASSED
+
+- generated xml file: C:\Users\mvnus\OneDrive\Documentos\Unab2026\Desarrollo Web\dw_1\Evaluacion_3\docs\evidencias_eval3\RUN01-R1\pytest.xml -
+======================== 15 passed in 63.79s (0:01:03) ========================

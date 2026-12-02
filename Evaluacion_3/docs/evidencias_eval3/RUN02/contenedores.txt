@@ -1,0 +1,12 @@
+﻿NAME                     IMAGE                          COMMAND                  SERVICE           CREATED          STATUS                          PORTS
+doggys-api-gateway       evaluacion_3-api_gateway       "python scripts/vaulÔÇª"   api_gateway       11 minutes ago   Up 11 minutes                   127.0.0.1:8000->8000/tcp
+doggys-auth-service      evaluacion_3-auth_service      "python scripts/vaulÔÇª"   auth_service      11 minutes ago   Up 11 minutes                   
+doggys-clients           evaluacion_3-clients           "python scripts/vaulÔÇª"   clients           11 minutes ago   Up 11 minutes                   
+doggys-frontend          nginx:alpine                   "/docker-entrypoint.ÔÇª"   frontend          11 minutes ago   Up 11 minutes                   127.0.0.1:5500->80/tcp
+doggys-graphql-gateway   evaluacion_3-graphql_gateway   "python scripts/vaulÔÇª"   graphql_gateway   11 minutes ago   Up 11 minutes                   
+doggys-inventory         evaluacion_3-inventory         "python scripts/vaulÔÇª"   inventory         11 minutes ago   Up About a minute               
+doggys-mongodb           mongo:7                        "docker-entrypoint.sÔÇª"   mongodb           11 minutes ago   Up 11 minutes (healthy)         27017/tcp
+doggys-orders            evaluacion_3-orders            "python scripts/vaulÔÇª"   orders            11 minutes ago   Up About a minute               
+doggys-payments          evaluacion_3-payments          "python scripts/vaulÔÇª"   payments          11 minutes ago   Up 11 minutes                   
+doggys-vault             hashicorp/vault:1.18           "docker-entrypoint.sÔÇª"   vault             11 minutes ago   Up 11 minutes                   8200/tcp
+doggys-vault-init        evaluacion_3-vault_init        "python scripts/vaulÔÇª"   vault_init        11 minutes ago   Exited (0) About a minute ago   

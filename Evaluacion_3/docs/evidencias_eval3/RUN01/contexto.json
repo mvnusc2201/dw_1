@@ -1,0 +1,13 @@
+﻿{
+    "compose":  "Docker Compose version v5.5.1",
+    "python":  "Python 3.13.15",
+    "type":  "API automatizada",
+    "started_at":  "2026-12-02T02:34:23.0831954-03:00",
+    "viewport":  "No aplica",
+    "dirty":  false,
+    "browser":  "No aplica",
+    "commit":  "09ce838aad2109b7c829f3e757638e76352f285f",
+    "docker":  "Docker version 29.8.1, build 4a63305",
+    "run_id":  "RUN01",
+    "executor":  "mvnus"
+}

@@ -1,0 +1,2 @@
+﻿pytest_exit_code=0
+finished_at=2026-12-02T04:00:52.9514646-03:00

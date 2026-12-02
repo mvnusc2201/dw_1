@@ -1,0 +1,57 @@
+
+ID evidencia;Ejecucion;Prueba;Requisito;Tipo;Descripcion;Ruta prevista;Fecha captura;Commit;Correlation ID;ID recurso;Responsable;Estado;Observaciones
+E001;RUN01;P01-P07 P10-P17;R01-R16;JSON;Contexto de primera ejecucion automatizada;docs/evidencias_eval3/RUN01/contexto.json;;;;;Por asignar;PENDIENTE;
+E002;RUN01;P01;R15;TXT;Estado de contenedores;docs/evidencias_eval3/RUN01/contenedores.txt;;;;;Por asignar;PENDIENTE;
+E003;RUN01;P01-P07 P10-P17;R01-R16;TXT;Restauracion de datos ficticios;docs/evidencias_eval3/RUN01/seed.txt;;;;;Por asignar;PENDIENTE;
+E004;RUN01;P01-P07 P10-P17;R01-R16;XML;Reporte estructurado de Pytest;docs/evidencias_eval3/RUN01/pytest.xml;;;;;Por asignar;PENDIENTE;
+E005;RUN01;P01-P07 P10-P17;R01-R16;TXT;Resultados detallados de pruebas;docs/evidencias_eval3/RUN01/pytest.txt;;;;;Por asignar;PENDIENTE;
+E006;RUN01;P01-P07 P10-P17;R01-R16;TXT;Logs depurados de microservicios;docs/evidencias_eval3/RUN01/logs_REVISAR.txt;;;;;Por asignar;PENDIENTE;Revisar secretos antes de publicar
+E007;RUN01;P01-P07 P10-P17;R01-R16;TXT;Codigo de salida y termino de ejecucion;docs/evidencias_eval3/RUN01/resultado.txt;;;;;Por asignar;PENDIENTE;
+E008;RUN02;P01-P07 P10-P17;R01-R16;JSON;Contexto de segunda ejecucion automatizada;docs/evidencias_eval3/RUN02/contexto.json;;;;;Por asignar;PENDIENTE;
+E009;RUN02;P01;R15;TXT;Estado de contenedores;docs/evidencias_eval3/RUN02/contenedores.txt;;;;;Por asignar;PENDIENTE;
+E010;RUN02;P01-P07 P10-P17;R01-R16;TXT;Restauracion independiente de datos;docs/evidencias_eval3/RUN02/seed.txt;;;;;Por asignar;PENDIENTE;
+E011;RUN02;P01-P07 P10-P17;R01-R16;XML;Segundo reporte estructurado de Pytest;docs/evidencias_eval3/RUN02/pytest.xml;;;;;Por asignar;PENDIENTE;
+E012;RUN02;P01-P07 P10-P17;R01-R16;TXT;Resultados de segunda ejecucion;docs/evidencias_eval3/RUN02/pytest.txt;;;;;Por asignar;PENDIENTE;
+E013;RUN02;P01-P07 P10-P17;R01-R16;TXT;Logs depurados de segunda ejecucion;docs/evidencias_eval3/RUN02/logs_REVISAR.txt;;;;;Por asignar;PENDIENTE;Revisar secretos antes de publicar
+E014;RUN02;P01-P07 P10-P17;R01-R16;TXT;Codigo de salida y termino de ejecucion;docs/evidencias_eval3/RUN02/resultado.txt;;;;;Por asignar;PENDIENTE;
+E015;RUN03;M01;R02 R17;PNG;Inicio de sesion exitoso;docs/evidencias_eval3/RUN03/E-RUN03-M01-01-frontend.png;;;;;Por asignar;PENDIENTE;
+E016;RUN03;M01;R02;PNG;Respuesta HTTP y correlacion;docs/evidencias_eval3/RUN03/E-RUN03-M01-02-network.png;;;;;Por asignar;PENDIENTE;
+E017;RUN03;M01;R02;TXT;Logs correlacionados de autenticacion;docs/evidencias_eval3/RUN03/E-RUN03-M01-03-auth.txt;;;;;Por asignar;PENDIENTE;
+E018;RUN03;M02;R02 R17;PNG;Rechazo de acceso sin sesion;docs/evidencias_eval3/RUN03/E-RUN03-M02-01-rechazo.png;;;;;Por asignar;PENDIENTE;
+E019;RUN03;M03;R02 R17;PNG;Mensaje de credenciales invalidas;docs/evidencias_eval3/RUN03/E-RUN03-M03-01-error.png;;;;;Por asignar;PENDIENTE;
+E020;RUN03;M04;R04 R17;PNG;Carrito con producto seleccionado;docs/evidencias_eval3/RUN03/E-RUN03-M04-01-carrito.png;;;;;Por asignar;PENDIENTE;
+E021;RUN03;M04;R04 R05;PNG;Solicitud y respuesta de Orders;docs/evidencias_eval3/RUN03/E-RUN03-M04-02-orders.png;;;;;Por asignar;PENDIENTE;
+E022;RUN03;M04;R08;PNG;Solicitud y respuesta de Payments;docs/evidencias_eval3/RUN03/E-RUN03-M04-03-payments.png;;;;;Por asignar;PENDIENTE;
+E023;RUN03;M04;R05 R07 R08;TXT;Persistencia y stock antes y despues;docs/evidencias_eval3/RUN03/E-RUN03-M04-04-mongodb.txt;;;;;Por asignar;PENDIENTE;
+E024;RUN03;M04;R04 R05 R08;TXT;Logs de pedido inventario y pago;docs/evidencias_eval3/RUN03/E-RUN03-M04-05-logs.txt;;;;;Por asignar;PENDIENTE;
+E025;RUN03;M05;R05 R11;PNG;Pedido visible despues de recargar;docs/evidencias_eval3/RUN03/E-RUN03-M05-01-persistencia.png;;;;;Por asignar;PENDIENTE;
+E026;RUN03;M06;R11 R17;PNG;Panel GraphQL operativo;docs/evidencias_eval3/RUN03/E-RUN03-M06-01-graphql.png;;;;;Por asignar;PENDIENTE;
+E027;RUN03;M06;R11;PNG;Consulta y respuesta GraphQL;docs/evidencias_eval3/RUN03/E-RUN03-M06-02-network.png;;;;;Por asignar;PENDIENTE;
+E028;RUN03;M06;R11;TXT;Logs de agregacion entre servicios;docs/evidencias_eval3/RUN03/E-RUN03-M06-03-logs.txt;;;;;Por asignar;PENDIENTE;
+E029;RUN04;M01;R02 R17;PNG;Inicio de sesion segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M01-01-frontend.png;;;;;Por asignar;PENDIENTE;
+E030;RUN04;M02;R02 R17;PNG;Rechazo sin sesion segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M02-01-rechazo.png;;;;;Por asignar;PENDIENTE;
+E031;RUN04;M03;R02 R17;PNG;Credenciales invalidas segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M03-01-error.png;;;;;Por asignar;PENDIENTE;
+E032;RUN04;M04;R04 R05 R08;PNG;Pedido y pago segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M04-01-checkout.png;;;;;Por asignar;PENDIENTE;
+E033;RUN04;M05;R05;PNG;Persistencia segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M05-01-persistencia.png;;;;;Por asignar;PENDIENTE;
+E034;RUN04;M06;R11 R17;PNG;GraphQL segunda ejecucion;docs/evidencias_eval3/RUN04/E-RUN04-M06-01-graphql.png;;;;;Por asignar;PENDIENTE;
+E035;RUN05;M01;R02 R17;PNG;Inicio de sesion movil;docs/evidencias_eval3/RUN05/E-RUN05-M01-01-movil.png;;;;;Por asignar;PENDIENTE;
+E036;RUN05;M02;R02 R17;PNG;Rechazo sin sesion movil;docs/evidencias_eval3/RUN05/E-RUN05-M02-01-movil.png;;;;;Por asignar;PENDIENTE;
+E037;RUN05;M03;R02 R17;PNG;Mensaje de error movil;docs/evidencias_eval3/RUN05/E-RUN05-M03-01-movil.png;;;;;Por asignar;PENDIENTE;
+E038;RUN05;M04;R04 R05 R08 R17;PNG;Checkout movil;docs/evidencias_eval3/RUN05/E-RUN05-M04-01-movil.png;;;;;Por asignar;PENDIENTE;
+E039;RUN05;M05;R05 R17;PNG;Persistencia movil;docs/evidencias_eval3/RUN05/E-RUN05-M05-01-movil.png;;;;;Por asignar;PENDIENTE;
+E040;RUN05;M06;R11 R17;PNG;GraphQL movil;docs/evidencias_eval3/RUN05/E-RUN05-M06-01-graphql-movil.png;;;;;Por asignar;PENDIENTE;
+E041;RUN06;M01;R02 R17;PNG;Inicio de sesion movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M01-01-movil.png;;;;;Por asignar;PENDIENTE;
+E042;RUN06;M02;R02 R17;PNG;Rechazo sin sesion movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M02-01-movil.png;;;;;Por asignar;PENDIENTE;
+E043;RUN06;M03;R02 R17;PNG;Credenciales invalidas movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M03-01-movil.png;;;;;Por asignar;PENDIENTE;
+E044;RUN06;M04;R04 R05 R08 R17;PNG;Checkout movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M04-01-movil.png;;;;;Por asignar;PENDIENTE;
+E045;RUN06;M05;R05 R17;PNG;Persistencia movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M05-01-movil.png;;;;;Por asignar;PENDIENTE;
+E046;RUN06;M06;R11 R17;PNG;GraphQL movil independiente;docs/evidencias_eval3/RUN06/E-RUN06-M06-01-movil.png;;;;;Por asignar;PENDIENTE;
+E047;RUN07;M07;R16;PNG;Fallo controlado de Inventory;docs/evidencias_eval3/RUN07/E-RUN07-M07-01-fallo-inventory.png;;;;;Por asignar;PENDIENTE;
+E048;RUN07;M07;R16;PNG;Recuperacion de Inventory;docs/evidencias_eval3/RUN07/E-RUN07-M07-02-recuperacion.png;;;;;Por asignar;PENDIENTE;
+E049;RUN07;M07;R16;TXT;Estado de datos durante el fallo;docs/evidencias_eval3/RUN07/E-RUN07-M07-03-mongodb.txt;;;;;Por asignar;PENDIENTE;
+E050;RUN07;M08;R16;PNG;Error GraphQL por dependencia indisponible;docs/evidencias_eval3/RUN07/E-RUN07-M08-01-error.png;;;;;Por asignar;PENDIENTE;
+E051;RUN07;M08;R16;PNG;Recuperacion de consulta GraphQL;docs/evidencias_eval3/RUN07/E-RUN07-M08-02-recuperacion.png;;;;;Por asignar;PENDIENTE;
+E052;RUN07;M09;R14;TXT;Inicializacion de politicas Vault;docs/evidencias_eval3/RUN07/E-RUN07-M09-01-vault.txt;;;;;Por asignar;PENDIENTE;No incluir token raiz
+E053;RUN07;M09;R14;TXT;Recuperacion de secretos por servicio;docs/evidencias_eval3/RUN07/E-RUN07-M09-02-secretos.txt;;;;;Por asignar;PENDIENTE;No incluir valores de secretos
+E054;RUN07;M10;R13;TXT;Rechazo de solicitud interna sin credencial;docs/evidencias_eval3/RUN07/E-RUN07-M10-01-rechazo.txt;;;;;Por asignar;PENDIENTE;
+E055;RUN07;M10;R13;TXT;Log correlacionado de rechazo interno;docs/evidencias_eval3/RUN07/E-RUN07-M10-02-logs.txt;;;;;Por asignar;PENDIENTE;

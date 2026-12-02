@@ -1,0 +1,30 @@
+
+ID aporte;Integrante;Dimension;Descripcion del aporte;Archivo o componente;Commit o PR;Evidencia;Estado
+AP01;Cristopher;Frontend;Implementacion de interfaz responsiva de Doggy's Delivery;frontend/;PR25;Historial Git;PENDIENTE DE VERIFICACION
+AP02;Cristopher;Integracion;Conexion del frontend con API Gateway y servicios privados;frontend/js/;PR25;Historial Git;PENDIENTE DE VERIFICACION
+AP03;Cristopher;Pruebas;Suite original de siete pruebas de integracion;tests/test_eval3_integration.py;PR25;Historial Git;PENDIENTE DE VERIFICACION
+AP04;Cristopher;Despliegue;Configuracion inicial del entorno de Evaluacion 3;docker-compose.yml;PR25;Historial Git;PENDIENTE DE VERIFICACION
+AP05;Manuel;Backend;Implementacion de reserva atomica y liberacion de stock;services/inventory/main.py;Pendiente;Diff y pruebas P10 P12;PENDIENTE DE VALIDACION
+AP06;Manuel;Backend;Integracion de reservas compensacion e idempotencia de pedidos;services/orders/main.py;Pendiente;Diff y pruebas P11 P16;PENDIENTE DE VALIDACION
+AP07;Manuel;Seguridad;Generacion de credenciales locales de laboratorio;scripts/init_env.py;Pendiente;Codigo fuente;PENDIENTE DE VALIDACION
+AP08;Manuel;Seguridad;Inicializacion de politicas y secretos de Vault;scripts/vault_bootstrap.py;Pendiente;P13 M09;PENDIENTE DE VALIDACION
+AP09;Manuel;Seguridad;Recuperacion de secretos antes del arranque;scripts/vault_start.py;Pendiente;Logs de servicios;PENDIENTE DE VALIDACION
+AP10;Manuel;Arquitectura;Integracion de Vault con Docker Compose;docker-compose.yml;Pendiente;Estado de contenedores;PENDIENTE DE VALIDACION
+AP11;Manuel;Configuracion;Actualizacion de plantilla de variables de entorno;.env.example;Pendiente;Diff;PENDIENTE DE VALIDACION
+AP12;Manuel;Pruebas;Incorporacion de ocho pruebas automatizadas adicionales;tests/test_eval3_extended.py;Pendiente;Reportes Pytest;PENDIENTE DE VALIDACION
+AP13;Manuel;Automatizacion;Script de ejecucion y recopilacion de evidencias;scripts/run_validation.ps1;Pendiente;RUN01 RUN02;PENDIENTE DE VALIDACION
+AP14;Manuel;Frontend;Propagacion de claves de idempotencia desde el navegador;frontend/js/app.js;Pendiente;Diff y validacion manual;PENDIENTE DE VALIDACION
+AP15;Manuel;Documentacion;Instrucciones de instalacion y reproduccion;README.MD;Pendiente;Documento;PREPARADO
+AP16;Manuel;Planificacion;Definicion de requisitos criterios riesgos y alcance;docs/validacion/01_plan_validacion.md;Pendiente;Documento;PREPARADO
+AP17;Manuel;Trazabilidad;Matriz de requisitos criterios y pruebas;docs/validacion/02_trazabilidad.csv;Pendiente;Documento;PREPARADO
+AP18;Manuel;Validacion;Diseno de protocolos manuales;docs/validacion/03_protocolo_manual.md;Pendiente;Documento;PREPARADO
+AP19;Manuel;Validacion;Preparacion de registro de ejecuciones;docs/validacion/04_registro_ejecuciones.csv;Pendiente;Documento;PREPARADO
+AP20;Manuel;Mejora continua;Preparacion de bitacora de incidencias;docs/validacion/05_bitacora_incidencias.csv;Pendiente;Documento;PREPARADO
+AP21;Manuel;Arquitectura;Justificacion de aplicabilidad de analitica y gRPC;docs/validacion/06_adr_analitica_grpc.md;Pendiente;ADR-001;PENDIENTE DE REVISION
+AP22;Manuel;Analisis;Preparacion del informe de resultados e indicadores;docs/validacion/07_informe_resultados.md;Pendiente;Informe preliminar;PREPARADO
+AP23;Manuel;Evidencias;Preparacion del indice de evidencias;docs/validacion/08_indice_evidencias.csv;Pendiente;Documento;PREPARADO
+AP24;Por asignar;Ejecucion;Primera y segunda ejecucion automatizada;docs/evidencias_eval3/RUN01 y RUN02;Pendiente;Reportes y logs;PENDIENTE
+AP25;Por asignar;Ejecucion;Validacion manual de escritorio;docs/evidencias_eval3/RUN03 y RUN04;Pendiente;Capturas y registros;PENDIENTE
+AP26;Por asignar;Ejecucion;Validacion manual de movil emulado;docs/evidencias_eval3/RUN05 y RUN06;Pendiente;Capturas y registros;PENDIENTE
+AP27;Por asignar;Ejecucion;Validacion de fallos controlados y recuperacion;docs/evidencias_eval3/RUN07;Pendiente;Capturas y logs;PENDIENTE
+AP28;Ambos integrantes;Revision;Revision conjunta del expediente y preparacion de defensa;docs/validacion/;Pendiente;Registro de revision;PENDIENTE

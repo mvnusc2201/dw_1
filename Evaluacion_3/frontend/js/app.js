@@ -613,6 +613,10 @@ async function confirmarPedidoRealDoggys() {
             return;
         }
         if (!sesion.ok) throw new Error("No se pudo verificar tu sesión.");
+        const identidad = await sesion.json();
+        if (!identidad.user_id) {
+            throw new Error("No se pudo identificar al cliente.");
+        }
 
         const respuestaCatalogo = await fetch("/api/v1/products", {
             credentials: "same-origin",
@@ -679,10 +683,21 @@ async function confirmarPedidoRealDoggys() {
         
         // Contrato real: cada producto distinto crea su propio pedido y pago.
         for (const grupo of grupos.values()) {
+            const idemStorage = `doggys:checkout:${identidad.user_id}:${grupo.id}:${grupo.cantidad}`;
+
+            let idemKey = localStorage.getItem(idemStorage);
+
+            if (!idemKey) {
+                idemKey = crypto.randomUUID();
+                localStorage.setItem(idemStorage, idemKey);
+            }
             const respuestaPedido = await fetch("/api/v1/orders", {
                 method: "POST",
                 credentials: "same-origin",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Idempotency-Key": idemKey
+                },
                 body: JSON.stringify({
                     producto_id: grupo.id,
                     cantidad: grupo.cantidad
@@ -711,6 +726,7 @@ async function confirmarPedidoRealDoggys() {
                 normalizarNombreDoggys(grupo.nombre)
             );
             guardarCarrito();
+            localStorage.removeItem(idemStorage);
             actualizarContador();
 
 // Si el producto es promoción de $0 (ej: Huracán de regalo), no genera cobro en Payments.

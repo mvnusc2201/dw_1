@@ -1,0 +1,20 @@
+
+Requisito;Flujo;Pantalla o consumidor;Rol;Servicios;Criterio;Pruebas asociadas;Ejecuciones previstas;Evidencias;Estado;Conclusion
+R01;F01;Inicio y productos;Visitante;Gateway Inventory MongoDB;CA01;P02;RUN01 RUN02 RUN03 RUN05;Pendiente;NO EJECUTADA;Pendiente
+R02;F02 F10;Mi cuenta;Cliente;Gateway Auth;CA02;P02 P15 M01 M02;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R03;F07 F08;API autorizada;Cliente Operador Admin;Gateway Inventory Orders;CA03;P03 P04;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R04;F03;Carrito;Cliente;Gateway Auth Orders Inventory;CA04;P04 M04;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R05;F03;Carrito y Mis pedidos;Cliente;Orders MongoDB;CA05;P04 M04 M05;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R06;F03;Carrito y API;Cliente;Gateway Orders Inventory MongoDB;CA06;P04 P11 P16;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R07;F03;API autorizada;Cliente;Orders Inventory MongoDB;CA07;P10 P12;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R08;F03 F09;Carrito y API;Cliente;Payments Orders MongoDB;CA08;P05 P17 M04;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R09;F02 F03 F04 F06;API autorizada;Cliente;Auth Orders Payments Clients GraphQL;CA09;P04 P05 P06 P07;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R10;F06;API autorizada;Cliente;Gateway Clients MongoDB;CA10;P06;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R11;F04;Mis pedidos;Cliente;Gateway GraphQL Orders Inventory;CA11;P07 M05 M06;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R12;F04;Consumidor GraphQL;Cliente;Gateway GraphQL;CA12;P07;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R13;F11;Consumidor interno;Servicio autorizado;Servicios privados;CA13;M10;RUN07;Pendiente;NO EJECUTADA;Pendiente
+R14;F11;Arranque de contenedores;Servicio autorizado;Vault y servicios privados;CA14;P13 M09;RUN01 RUN02 RUN07;Pendiente;NO EJECUTADA;Pendiente
+R15;F11;Docker Compose;Administrador del entorno;Red privada Docker;CA15;P01;RUN01 RUN02;Pendiente;NO EJECUTADA;Pendiente
+R16;F12;Productos Carrito y Mis pedidos;Cliente;Gateway Inventory Orders Payments GraphQL;CA16;P14 P17 M07 M08;RUN01 RUN02 RUN07;Pendiente;NO EJECUTADA;Pendiente
+R17;F02 F03 F04;Mi cuenta Carrito y Mis pedidos;Cliente;Frontend y backend integrado;CA17;M01 M02 M03 M04 M05 M06;RUN03 RUN04 RUN05 RUN06;Pendiente;NO EJECUTADA;Pendiente
+R18;Todos;Expediente de validacion;Equipo evaluador;Sistema completo;CA18;Revision documental;RUN01 RUN02 RUN03 RUN04 RUN05 RUN06 RUN07;Pendiente;NO EJECUTADA;Pendiente

@@ -52,13 +52,29 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Seed fallido. Conservar carpeta como ejecucion bloqueada.'
 }
 
-# Ejecutar pruebas originales y extendidas.
-python -m pytest tests/test_eval3_integration.py tests/test_eval3_extended.py -v -s --junitxml="$folder/pytest.xml" 2>&1 |
-    Tee-Object -FilePath "$folder/pytest.txt"
+$pytestArgs = @(
+    '-m'
+    'pytest'
+    'tests/test_eval3_integration.py'
+    'tests/test_eval3_extended.py'
+    '-v'
+    '-s'
+    "--junitxml=$folder/pytest.xml"
+)
 
-$result = $LASTEXITCODE
+$process = Start-Process `
+    -FilePath (Get-Command python).Source `
+    -ArgumentList $pytestArgs `
+    -NoNewWindow `
+    -Wait `
+    -PassThru `
+    -RedirectStandardOutput "$folder/pytest.txt" `
+    -RedirectStandardError "$folder/pytest_stderr.txt"
 
-# No exportar logs de Vault dev porque pueden contener el token raiz.
+$result = $process.ExitCode
+
+Get-Content "$folder/pytest.txt"
+
 docker compose logs --no-color --tail=3000 vault_init api_gateway auth_service clients inventory orders payments graphql_gateway |
     Out-File "$folder/logs_REVISAR.txt" -Encoding utf8
 
